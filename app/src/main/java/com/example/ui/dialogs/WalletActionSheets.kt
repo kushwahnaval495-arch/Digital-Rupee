@@ -1,7 +1,5 @@
 package com.example.ui.dialogs
 
-import android.content.Intent
-import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -12,24 +10,17 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.Share
-import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.Cancel
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -40,7 +31,6 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -49,12 +39,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalClipboardManager
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
@@ -62,11 +48,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.model.AppLanguage
 import com.example.model.TransactionFilter
-import com.example.model.TransactionKind
-import com.example.model.WalletTransaction
-import com.example.model.formatIndianAmount
-import com.example.ui.components.DemoPreviewChip
-import com.example.ui.components.OriginalBankBadge
 import com.example.ui.theme.AlertRed
 import com.example.ui.theme.BrandPurple
 import com.example.ui.theme.DividerSubtle
@@ -75,7 +56,6 @@ import com.example.ui.theme.SurfaceSubtle
 import com.example.ui.theme.SurfaceWhite
 import com.example.ui.theme.TextPrimary
 import com.example.ui.theme.TextSecondary
-import java.util.Locale
 
 enum class ActiveSheet {
     NONE,
@@ -332,335 +312,6 @@ fun FilterTransactionsSheet(
             }
             Spacer(modifier = Modifier.height(14.dp))
         }
-    }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun TransactionReceiptSheet(
-    transaction: WalletTransaction,
-    onDismiss: () -> Unit
-) {
-    val context = LocalContext.current
-    @Suppress("DEPRECATION")
-    val clipboard = LocalClipboardManager.current
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-
-    val recipientHeading = remember(transaction) {
-        if (transaction.isCredit) "From : ${transaction.counterparty}" else "To : ${transaction.counterparty}"
-    }
-    val demoPayeeAddress = remember(transaction) {
-        val slug = transaction.counterparty
-            .lowercase(Locale.ENGLISH)
-            .replace(Regex("[^a-z0-9]"), "")
-            .take(18)
-            .ifBlank { "walletuser" }
-        "$slug@demo.wallet"
-    }
-    val noteValue = remember(transaction) {
-        when (transaction.kind) {
-            TransactionKind.TOP_UP_SUCCESS, TransactionKind.TOP_UP_FAILED -> "TOP-UP"
-            TransactionKind.WITHDRAW -> "REDEEM"
-            TransactionKind.RECEIVED -> "RECEIVED"
-            else -> "PAY"
-        }
-    }
-    val statusText = if (transaction.isFailed) "Transaction Failed" else "Transaction Successful"
-    val badgeColor = if (transaction.isFailed) AlertRed else Color(0xFF00B83E)
-
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = sheetState,
-        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-        containerColor = Color(0xFFFCF4FA),
-        dragHandle = null
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(
-                            SurfaceWhite,
-                            Color(0xFFFCF5FB),
-                            Color(0xFFFBF1F9)
-                        )
-                    )
-                )
-                .verticalScroll(rememberScrollState())
-                .navigationBarsPadding()
-                .padding(horizontal = 22.dp, vertical = 18.dp)
-                .testTag("transaction_receipt_sheet"),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            // Top-right circular Share button matching the layout
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.End
-            ) {
-                Surface(
-                    modifier = Modifier.size(48.dp),
-                    shape = CircleShape,
-                    color = Color(0xFFF7E5FF)
-                ) {
-                    IconButton(
-                        onClick = {
-                            val shareText = buildString {
-                                appendLine("Digital Rupee Demo Receipt")
-                                appendLine(recipientHeading)
-                                appendLine("Amount: e₹ ${formatIndianAmount(transaction.amount)}")
-                                appendLine("Status: $statusText")
-                                appendLine("Date: ${transaction.dateTime}")
-                                appendLine("Reference ID: ${transaction.referenceId}")
-                                append("Note: $noteValue")
-                            }
-                            val intent = Intent(Intent.ACTION_SEND).apply {
-                                type = "text/plain"
-                                putExtra(Intent.EXTRA_TEXT, shareText)
-                            }
-                            context.startActivity(Intent.createChooser(intent, "Share Receipt"))
-                        },
-                        modifier = Modifier.testTag("receipt_share_button")
-                    ) {
-                        Icon(
-                            imageVector = Icons.Outlined.Share,
-                            contentDescription = "Share receipt",
-                            tint = Color(0xFFB521DB),
-                            modifier = Modifier.size(20.dp)
-                        )
-                    }
-                }
-            }
-
-            Spacer(modifier = Modifier.height(6.dp))
-
-            // Centered recipient label
-            Text(
-                text = recipientHeading,
-                style = MaterialTheme.typography.titleMedium.copy(
-                    color = TextPrimary,
-                    fontWeight = FontWeight.SemiBold,
-                    fontSize = 18.sp
-                ),
-                textAlign = TextAlign.Center
-            )
-
-            Spacer(modifier = Modifier.height(10.dp))
-
-            // Large bold amount
-            Text(
-                text = "e₹ ${formatIndianAmount(transaction.amount)}",
-                style = MaterialTheme.typography.headlineLarge.copy(
-                    color = TextPrimary,
-                    fontWeight = FontWeight.ExtraBold,
-                    fontSize = 30.sp
-                ),
-                textAlign = TextAlign.Center
-            )
-
-            Spacer(modifier = Modifier.height(12.dp))
-
-            // Status icon + Completed / Failed
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Icon(
-                    imageVector = if (transaction.isFailed) Icons.Rounded.Cancel else Icons.Rounded.CheckCircle,
-                    contentDescription = if (transaction.isFailed) "Failed" else "Completed",
-                    tint = badgeColor,
-                    modifier = Modifier.size(22.dp)
-                )
-                Text(
-                    text = if (transaction.isFailed) "Failed" else "Completed",
-                    style = MaterialTheme.typography.titleMedium.copy(
-                        color = TextPrimary,
-                        fontWeight = FontWeight.SemiBold,
-                        fontSize = 18.sp
-                    )
-                )
-            }
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            // Timestamp
-            Text(
-                text = transaction.dateTime,
-                style = MaterialTheme.typography.bodyLarge.copy(
-                    color = TextPrimary.copy(alpha = 0.88f),
-                    fontSize = 15.5.sp
-                ),
-                textAlign = TextAlign.Center
-            )
-
-            Spacer(modifier = Modifier.height(14.dp))
-
-            HorizontalDivider(
-                thickness = 1.dp,
-                color = Color(0xFFBDB6C0)
-            )
-
-            Spacer(modifier = Modifier.height(42.dp))
-
-            // Rounded white details card
-            Surface(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(22.dp),
-                color = SurfaceWhite,
-                shadowElevation = 2.dp,
-                border = BorderStroke(0.5.dp, DividerSubtle.copy(alpha = 0.6f))
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 20.dp, vertical = 22.dp)
-                ) {
-                    // Transaction ID with copy button
-                    Text(
-                        text = "Transaction ID",
-                        style = MaterialTheme.typography.titleSmall.copy(
-                            color = TextPrimary,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 15.sp
-                        )
-                    )
-                    Spacer(modifier = Modifier.height(6.dp))
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        Text(
-                            text = transaction.referenceId,
-                            style = MaterialTheme.typography.bodyLarge.copy(
-                                color = Color(0xFF6B6572),
-                                fontSize = 16.sp
-                            ),
-                            modifier = Modifier.weight(1f)
-                        )
-                        IconButton(
-                            onClick = {
-                                clipboard.setText(AnnotatedString(transaction.referenceId))
-                                Toast.makeText(context, "Transaction ID copied", Toast.LENGTH_SHORT).show()
-                            },
-                            modifier = Modifier.testTag("receipt_copy_id_button")
-                        ) {
-                            Icon(
-                                imageVector = Icons.Outlined.ContentCopy,
-                                contentDescription = "Copy Transaction ID",
-                                tint = BrandPurple,
-                                modifier = Modifier.size(20.dp)
-                            )
-                        }
-                    }
-
-                    HorizontalDivider(
-                        modifier = Modifier.padding(vertical = 8.dp),
-                        thickness = 1.dp,
-                        color = Color(0xFFBCB6C1)
-                    )
-
-                    // Payee Address (clearly demo format)
-                    ReceiptDetailSection(
-                        label = "Payee Address",
-                        value = demoPayeeAddress
-                    )
-
-                    HorizontalDivider(
-                        modifier = Modifier.padding(vertical = 12.dp),
-                        thickness = 1.dp,
-                        color = Color(0xFFBCB6C1)
-                    )
-
-                    // Status
-                    ReceiptDetailSection(
-                        label = "Status",
-                        value = statusText,
-                        valueColor = if (transaction.isFailed) AlertRed else Color(0xFF6B6572)
-                    )
-
-                    HorizontalDivider(
-                        modifier = Modifier.padding(vertical = 12.dp),
-                        thickness = 1.dp,
-                        color = Color(0xFFBCB6C1)
-                    )
-
-                    // Transaction Note
-                    ReceiptDetailSection(
-                        label = "Transaction Note",
-                        value = noteValue,
-                        valueColor = TextPrimary
-                    )
-
-                    HorizontalDivider(
-                        modifier = Modifier.padding(vertical = 12.dp),
-                        thickness = 1.dp,
-                        color = Color(0xFFBCB6C1)
-                    )
-
-                    Spacer(modifier = Modifier.height(6.dp))
-
-                    // Clearly marked Demo footer (never official bank/RBI trademarks)
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.Center,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        OriginalBankBadge(label = "Digital Rupee Demo", compact = true)
-                        Spacer(modifier = Modifier.width(12.dp))
-                        DemoPreviewChip(text = "Demo Receipt")
-                    }
-                }
-            }
-
-            Spacer(modifier = Modifier.height(22.dp))
-
-            OutlinedButton(
-                onClick = onDismiss,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(48.dp)
-                    .testTag("receipt_close_button"),
-                shape = RoundedCornerShape(14.dp),
-                border = BorderStroke(1.dp, DividerSubtle)
-            ) {
-                Text(
-                    text = "Done",
-                    style = MaterialTheme.typography.titleSmall.copy(
-                        color = BrandPurple,
-                        fontWeight = FontWeight.Bold
-                    )
-                )
-            }
-
-            Spacer(modifier = Modifier.height(8.dp))
-        }
-    }
-}
-
-@Composable
-private fun ReceiptDetailSection(
-    label: String,
-    value: String,
-    valueColor: Color = Color(0xFF6B6572)
-) {
-    Column(modifier = Modifier.fillMaxWidth()) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.titleSmall.copy(
-                color = TextPrimary,
-                fontWeight = FontWeight.Bold,
-                fontSize = 15.sp
-            )
-        )
-        Spacer(modifier = Modifier.height(6.dp))
-        Text(
-            text = value,
-            style = MaterialTheme.typography.bodyLarge.copy(
-                color = valueColor,
-                fontSize = 16.sp
-            )
-        )
     }
 }
 
