@@ -18,3 +18,11 @@ local.properties
 debug.keystore
 .android-preview/
 .aistudio/
+
+# Local personal media - do not upload
+public/assets/aistudio/IMG-20261230-WA0000_955cc613.jpg
+public/assets/aistudio/Screenshot_20261226_102428_ea7ec672.jpg
+public/assets/aistudio/Screenshot_20261230_004333_aec48699.jpg
+public/assets/aistudio/Screenshot_20261230_125646_59b8b228.jpg
+public/assets/aistudio/Screenshot_20261230_214611_1eb74e3a.jpg
+public/assets/aistudio/VID-20261230-WA0001_ce5830ea.mp4
