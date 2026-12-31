@@ -59,7 +59,9 @@ data class WalletTransaction(
     val amount: Double,
     val dateTime: String,
     val kind: TransactionKind,
-    val referenceId: String
+    val referenceId: String,
+    val payeeAddress: String = "",
+    val note: String = ""
 ) {
     val isFailed: Boolean
         get() = kind == TransactionKind.TOP_UP_FAILED || kind == TransactionKind.TRANSFER_FAILED

@@ -190,13 +190,7 @@ fun DigitalRupeeApp(
                 AppScreen.PROFILE -> ProfileScreen(
                     uiState = uiState,
                     onBack = viewModel::navigateBack,
-                    onAboutWalletClick = { viewModel.navigateTo(AppScreen.YOUR_WALLET) },
-                    onPinSettingsClick = { activeSheet = ActiveSheet.PIN_SETTINGS },
-                    onCollectClick = { activeSheet = ActiveSheet.COLLECT_RUPEE },
-                    onAutoRedeemClick = { activeSheet = ActiveSheet.AUTO_REDEEM },
-                    onLanguageClick = { activeSheet = ActiveSheet.LANGUAGE },
-                    onAadhaarWalletClick = { activeSheet = ActiveSheet.AADHAAR_WALLET },
-                    onNavigateScreen = viewModel::navigateTo
+                    onAboutWalletClick = { viewModel.navigateTo(AppScreen.YOUR_WALLET) }
                 )
 
                 AppScreen.YOUR_WALLET -> YourWalletScreen(
@@ -219,7 +213,8 @@ fun DigitalRupeeApp(
                 AppScreen.TRANSACTION_DETAILS -> uiState.selectedTransaction?.let { transaction ->
                     TransactionDetailsScreen(
                         transaction = transaction,
-                        onBack = viewModel::navigateBack
+                        onBack = viewModel::navigateBack,
+                        onHome = { viewModel.navigateTo(AppScreen.HOME) }
                     )
                 } ?: HistoryScreen(
                     transactions = filteredTransactions,
@@ -285,7 +280,9 @@ fun DigitalRupeeApp(
             ActiveSheet.SEND -> SendMoneySheet(
                 initialRecipient = sendRecipientPrefill,
                 onDismiss = { activeSheet = ActiveSheet.NONE },
-                onConfirmSend = viewModel::performSend
+                onConfirmSend = { recipient, payeeAddress, amount, note, isUpi ->
+                    viewModel.performSend(recipient, payeeAddress, amount, note, isUpi)
+                }
             )
 
             ActiveSheet.ADD_BALANCE -> AddOrWithdrawSheet(

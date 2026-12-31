@@ -96,10 +96,18 @@ enum class ActiveSheet {
 fun SendMoneySheet(
     initialRecipient: String = "",
     onDismiss: () -> Unit,
-    onConfirmSend: (recipient: String, amount: Double, isUpi: Boolean) -> Unit
+    onConfirmSend: (
+        recipient: String,
+        payeeAddress: String,
+        amount: Double,
+        note: String,
+        isUpi: Boolean
+    ) -> Unit
 ) {
     var recipient by remember { mutableStateOf(initialRecipient) }
+    var payeeAddress by remember { mutableStateOf("") }
     var amountText by remember { mutableStateOf("100") }
+    var note by remember { mutableStateOf("PAY") }
     var isUpi by remember { mutableStateOf(true) }
 
     ModalBottomSheet(onDismissRequest = onDismiss, containerColor = SurfaceWhite) {
@@ -119,11 +127,20 @@ fun SendMoneySheet(
             OutlinedTextField(
                 value = recipient,
                 onValueChange = { recipient = it },
-                label = { Text("Recipient Name or Mobile") },
+                label = { Text("Receiver Name") },
                 singleLine = true,
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag("send_recipient_input")
+            )
+            OutlinedTextField(
+                value = payeeAddress,
+                onValueChange = { payeeAddress = it },
+                label = { Text("Payee Address") },
+                singleLine = true,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("send_payee_address_input")
             )
             OutlinedTextField(
                 value = amountText,
@@ -136,6 +153,15 @@ fun SendMoneySheet(
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag("send_amount_input")
+            )
+            OutlinedTextField(
+                value = note,
+                onValueChange = { note = it },
+                label = { Text("Transaction Note") },
+                singleLine = true,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("send_transaction_note_input")
             )
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -176,7 +202,7 @@ fun SendMoneySheet(
             Button(
                 onClick = {
                     val amount = amountText.toDoubleOrNull()?.takeIf { it > 0 } ?: 10.0
-                    onConfirmSend(recipient, amount, isUpi)
+                    onConfirmSend(recipient, payeeAddress, amount, note, isUpi)
                     onDismiss()
                 },
                 shape = RoundedCornerShape(12.dp),

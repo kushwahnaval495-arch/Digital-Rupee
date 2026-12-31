@@ -27,11 +27,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.AccountBalanceWallet
-import androidx.compose.material.icons.outlined.Autorenew
-import androidx.compose.material.icons.outlined.Fingerprint
-import androidx.compose.material.icons.outlined.Password
-import androidx.compose.material.icons.outlined.QrCodeScanner
-import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -56,11 +51,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.example.R
-import com.example.model.AppScreen
 import com.example.model.WalletUiState
 import com.example.ui.components.ResponsiveAspectBox
 import com.example.ui.theme.BrandPurple
-import com.example.ui.theme.DividerSubtle
 import com.example.ui.theme.RupeeEmerald
 import com.example.ui.theme.RupeeEmeraldLight
 import com.example.ui.theme.SurfaceSubtle
@@ -69,22 +62,13 @@ import com.example.ui.theme.TextPrimary
 import com.example.ui.theme.TextSecondary
 
 /**
- * Displays the uploaded Profile QR screenshot seamlessly at the top inside a scrollable
- * layout matching the video flow, revealing all 6 workable menu items below Share
- * (About Wallet, PIN Settings, Collect Digital Rupee, Auto Redeem, Change Language,
- * and Aadhaar Wallet) cleanly above the persistent bottom navigation bar.
+ * Displays the profile reference with its QR, share action, wallet details, and bottom navigation.
  */
 @Composable
 fun ProfileScreen(
     uiState: WalletUiState,
     onBack: () -> Unit,
     onAboutWalletClick: () -> Unit,
-    onPinSettingsClick: () -> Unit,
-    onCollectClick: () -> Unit,
-    onAutoRedeemClick: () -> Unit,
-    onLanguageClick: () -> Unit,
-    onAadhaarWalletClick: () -> Unit,
-    onNavigateScreen: (AppScreen) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     BackHandler(onBack = onBack)
@@ -220,7 +204,7 @@ fun ProfileScreen(
                 }
             }
 
-            // Clean white scrollable menu matching the video (00:18 - 00:24)
+            // Keep only the About Wallet entry shown below the profile reference.
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -235,52 +219,7 @@ fun ProfileScreen(
                     tag = "menu_about_wallet",
                     onClick = onAboutWalletClick
                 )
-                ProfileDivider()
-                ProfileMenuRow(
-                    icon = Icons.Outlined.Password,
-                    title = "PIN Settings",
-                    subtitle = "Forgot Wallet PIN",
-                    tag = "menu_pin_settings",
-                    onClick = onPinSettingsClick
-                )
-                ProfileDivider()
-                ProfileMenuRow(
-                    icon = Icons.Outlined.QrCodeScanner,
-                    title = "Collect Digital Rupee",
-                    subtitle = null,
-                    tag = "menu_collect_rupee",
-                    onClick = onCollectClick
-                )
-                ProfileDivider()
-                ProfileMenuRow(
-                    icon = Icons.Outlined.Autorenew,
-                    title = "Auto Redeem",
-                    subtitle = if (uiState.autoRedeemEnabled) {
-                        "Enabled • Redeems eligible tokens automatically"
-                    } else {
-                        "Automatically redeem tokens when eligible"
-                    },
-                    tag = "menu_auto_redeem",
-                    onClick = onAutoRedeemClick
-                )
-                ProfileDivider()
-                ProfileMenuRow(
-                    icon = Icons.Outlined.Translate,
-                    title = "Change Language",
-                    subtitle = "Current: ${uiState.language.nativeLabel}",
-                    tag = "menu_change_language",
-                    onClick = onLanguageClick
-                )
-                ProfileDivider()
-                ProfileMenuRow(
-                    icon = Icons.Outlined.Fingerprint,
-                    title = "Aadhaar Wallet",
-                    subtitle = "Activate Aadhaar Linked Wallet",
-                    tag = "menu_aadhaar_wallet",
-                    onClick = onAadhaarWalletClick
-                )
 
-                // Breathing room so the bottom item clears the persistent WalletBottomNavBar
                 Spacer(modifier = Modifier.height(108.dp))
                 Spacer(modifier = Modifier.navigationBarsPadding())
             }
@@ -347,17 +286,6 @@ private fun ProfileMenuRow(
             modifier = Modifier.size(24.dp)
         )
     }
-}
-
-@Composable
-private fun ProfileDivider() {
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(start = 64.dp, end = 4.dp)
-            .height(1.dp)
-            .background(DividerSubtle)
-    )
 }
 
 /**

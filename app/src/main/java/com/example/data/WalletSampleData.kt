@@ -300,7 +300,9 @@ object WalletSampleData {
             amount = 3850.00,
             dateTime = "25 October 2026, 8:06 PM",
             kind = TransactionKind.WALLET_SENT,
-            referenceId = "ERU61025200626"
+            referenceId = "SBIC0FDXXR1fygJHIqA71kUoYz54BOVql6V",
+            payeeAddress = "a61314c429c74dd18b4c82f2039d462a@draxisbank",
+            note = "PAY"
         ),
         WalletTransaction(
             id = "tx_27",

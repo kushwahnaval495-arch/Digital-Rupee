@@ -153,7 +153,7 @@ fun HomeScreen(
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
-                                text = "Welcome MR. SHYAMBEER SINGH\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0",
+                                text = "Welcome ${uiState.profile.fullName}\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0",
                                 color = SurfaceWhite,
                                 fontSize = 15.sp,
                                 fontWeight = FontWeight.Bold,

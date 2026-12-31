@@ -231,7 +231,13 @@ class WalletViewModel : ViewModel() {
         _uiState.update { it.copy(statusBannerMessage = null) }
     }
 
-    fun performSend(recipient: String, amount: Double, isUpi: Boolean = false) {
+    fun performSend(
+        recipient: String,
+        payeeAddress: String,
+        amount: Double,
+        note: String,
+        isUpi: Boolean = false
+    ) {
         val state = _uiState.value
         val validRecipient = recipient.trim().ifBlank { "Wallet Contact" }
         val kind = if (isUpi) TransactionKind.UPI_SENT else TransactionKind.WALLET_SENT
@@ -243,7 +249,9 @@ class WalletViewModel : ViewModel() {
             amount = amount,
             dateTime = currentFormattedTimestamp(),
             kind = kind,
-            referenceId = "ERU${System.currentTimeMillis().toString().takeLast(11)}"
+            referenceId = "ERU${System.currentTimeMillis().toString().takeLast(11)}",
+            payeeAddress = payeeAddress.trim(),
+            note = note.trim().ifBlank { "PAY" }
         )
         _uiState.update {
             it.copy(
