@@ -257,7 +257,7 @@ private fun UnlockBottomSheetContent(
             }
             Spacer(modifier = Modifier.height(10.dp))
             Text(
-                text = "Digital Rupee Demo",
+                text = "Digital Rupee SBI ",
                 style = MaterialTheme.typography.titleMedium,
                 color = SurfaceWhite
             )
