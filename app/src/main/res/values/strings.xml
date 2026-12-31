@@ -1,0 +1,36 @@
+<resources>
+    <string name="app_name">Digital Rupee</string>
+    <string name="tagline_cash_digital">Cash, but Digital!</string>
+    <string name="powered_by_label">Powered By</string>
+    <string name="brand_partner_label">eRupee Demo</string>
+    <string name="app_version_label">Version: 3.9.0</string>
+    <string name="unlock_title">Unlock Digital Rupee</string>
+    <string name="unlock_subtitle">Confirm your phone screen lock pattern, PIN or Password</string>
+    <string name="unlock_hint_sensor">Press firmly on the sensor</string>
+    <string name="use_pin">Use PIN</string>
+    <string name="welcome_prefix">Welcome</string>
+    <string name="my_wallet">My Wallet</string>
+    <string name="my_qr">My QR</string>
+    <string name="cbdc_notice">Please do not use Credit Card to load CBDC Wallet</string>
+    <string name="action_send">Send</string>
+    <string name="action_add_balance">Add Balance</string>
+    <string name="action_withdraw">Withdraw</string>
+    <string name="auto_load_wallet">Auto Load Wallet</string>
+    <string name="auto_load_subtitle">Automatically load your wallet while transacting</string>
+    <string name="section_people">People</string>
+    <string name="section_merchant">Merchant</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_support">Support</string>
+    <string name="nav_complaints">Complaints</string>
+    <string name="nav_history">History</string>
+    <string name="profile_title">Profile</string>
+    <string name="your_wallet_title">Your Wallet</string>
+    <string name="all_transactions_title">All Transaction History</string>
+    <string name="search_transactions_hint">Search Transactions</string>
+    <string name="filter_label">FILTER</string>
+    <string name="share_label">Share</string>
+    <string name="back_label">Back</string>
+    <string name="qr_caption_title">Digital Rupee Demo Wallet</string>
+    <string name="qr_caption_subtitle">Anyone can scan this QR and send money to you on ********2802.</string>
+    <string name="please_wait">Please Wait…</string>
+</resources>

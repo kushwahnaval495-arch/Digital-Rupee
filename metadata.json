@@ -1,0 +1,6 @@
+{
+  "name": "Digital Rupee",
+  "description": "Interactive Digital Rupee e-wallet preview featuring balance toggle, QR code, wallet details, transaction history, and support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
