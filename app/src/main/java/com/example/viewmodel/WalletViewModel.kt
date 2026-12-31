@@ -115,6 +115,7 @@ class WalletViewModel : ViewModel() {
         val destination = when (current) {
             AppScreen.YOUR_WALLET -> AppScreen.PROFILE
             AppScreen.PROFILE -> AppScreen.HOME
+            AppScreen.TRANSACTION_DETAILS -> AppScreen.HISTORY
             AppScreen.HISTORY -> AppScreen.HOME
             AppScreen.SUPPORT -> AppScreen.HOME
             AppScreen.COMPLAINTS -> AppScreen.HOME
@@ -123,7 +124,12 @@ class WalletViewModel : ViewModel() {
             AppScreen.SPLASH_LOCK -> AppScreen.SPLASH_LOCK
             AppScreen.SPLASH_INTRO -> AppScreen.SPLASH_INTRO
         }
-        _uiState.update { it.copy(currentScreen = destination) }
+        _uiState.update {
+            it.copy(
+                currentScreen = destination,
+                selectedTransaction = if (current == AppScreen.TRANSACTION_DETAILS) null else it.selectedTransaction
+            )
+        }
     }
 
     fun refreshHistoryWithLoader() {
@@ -205,7 +211,12 @@ class WalletViewModel : ViewModel() {
     }
 
     fun selectTransaction(transaction: WalletTransaction?) {
-        _uiState.update { it.copy(selectedTransaction = transaction) }
+        _uiState.update {
+            it.copy(
+                selectedTransaction = transaction,
+                currentScreen = if (transaction != null) AppScreen.TRANSACTION_DETAILS else AppScreen.HISTORY
+            )
+        }
     }
 
     fun clearStatusMessage() {

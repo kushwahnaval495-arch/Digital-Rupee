@@ -9,6 +9,7 @@ enum class AppScreen {
     PROFILE,
     YOUR_WALLET,
     HISTORY,
+    TRANSACTION_DETAILS,
     SUPPORT,
     COMPLAINTS,
     QR_SCANNER

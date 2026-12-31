@@ -43,7 +43,6 @@ import com.example.ui.dialogs.NewComplaintSheet
 import com.example.ui.dialogs.PinSettingsSheet
 import com.example.ui.dialogs.SendMoneySheet
 import com.example.ui.dialogs.SimpleInfoToggleSheet
-import com.example.ui.dialogs.TransactionReceiptSheet
 import com.example.ui.screens.ComplaintsScreen
 import com.example.ui.screens.HistoryScreen
 import com.example.ui.screens.HomeScreen
@@ -52,6 +51,7 @@ import com.example.ui.screens.ScannerScreen
 import com.example.ui.screens.SplashIntroScreen
 import com.example.ui.screens.SplashLockScreen
 import com.example.ui.screens.SupportScreen
+import com.example.ui.screens.TransactionDetailsScreen
 import com.example.ui.screens.YourWalletScreen
 import com.example.ui.theme.DigitalRupeeTheme
 import com.example.viewmodel.WalletViewModel
@@ -110,7 +110,8 @@ fun DigitalRupeeApp(
                     AppScreen.HISTORY,
                     AppScreen.QR_SCANNER,
                     AppScreen.PROFILE,
-                    AppScreen.YOUR_WALLET
+                    AppScreen.YOUR_WALLET,
+                    AppScreen.TRANSACTION_DETAILS
                 )
                 val fromIndex = depthOrder.indexOf(initialState)
                 val toIndex = depthOrder.indexOf(targetState)
@@ -205,6 +206,22 @@ fun DigitalRupeeApp(
                 )
 
                 AppScreen.HISTORY -> HistoryScreen(
+                    transactions = filteredTransactions,
+                    searchQuery = uiState.searchQuery,
+                    activeFilter = uiState.activeFilter,
+                    onBack = viewModel::navigateBack,
+                    onSearchChange = viewModel::updateSearchQuery,
+                    onFilterClick = { activeSheet = ActiveSheet.FILTER_HISTORY },
+                    onRefreshClick = viewModel::refreshHistoryWithLoader,
+                    onTransactionClick = viewModel::selectTransaction
+                )
+
+                AppScreen.TRANSACTION_DETAILS -> uiState.selectedTransaction?.let { transaction ->
+                    TransactionDetailsScreen(
+                        transaction = transaction,
+                        onBack = viewModel::navigateBack
+                    )
+                } ?: HistoryScreen(
                     transactions = filteredTransactions,
                     searchQuery = uiState.searchQuery,
                     activeFilter = uiState.activeFilter,
@@ -336,12 +353,5 @@ fun DigitalRupeeApp(
             ActiveSheet.NONE -> Unit
         }
 
-        // Transaction detail receipt sheet
-        uiState.selectedTransaction?.let { tx ->
-            TransactionReceiptSheet(
-                transaction = tx,
-                onDismiss = { viewModel.selectTransaction(null) }
-            )
-        }
     }
 }
