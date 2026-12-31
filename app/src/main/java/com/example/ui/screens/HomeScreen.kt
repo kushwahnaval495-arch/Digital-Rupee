@@ -3,6 +3,7 @@ package com.example.ui.screens
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,10 +12,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -28,6 +28,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
@@ -35,6 +36,7 @@ import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
@@ -44,13 +46,11 @@ import com.example.model.ContactPerson
 import com.example.model.MerchantItem
 import com.example.model.WalletUiState
 import com.example.model.formatIndianAmount
-import com.example.ui.components.ResponsiveAspectBox
 import com.example.ui.theme.RupeeEmerald
 import com.example.ui.theme.SurfaceWhite
 
 /**
- * Displays the uploaded Home screenshot scaled responsively to fit any mobile aspect ratio
- * with accurate proportional hit-zones so every action and bottom tab works smoothly.
+ * Displays the home reference edge-to-edge with proportional hit-zones for its actions and tabs.
  */
 @Composable
 fun HomeScreen(
@@ -100,14 +100,7 @@ fun HomeScreen(
             )
         }
 
-        ResponsiveAspectBox(
-            aspectRatio = 756f / 1344f,
-            verticalAlignment = Alignment.Bottom,
-            modifier = Modifier
-                .fillMaxSize()
-                .statusBarsPadding()
-                .navigationBarsPadding()
-        ) {
+        Box(modifier = Modifier.fillMaxSize()) {
             AsyncImage(
                 model = R.drawable.img_home_screenshot,
                 contentDescription = "Home screen",
@@ -136,11 +129,44 @@ fun HomeScreen(
                             )
                             .testTag("home_profile_avatar")
                     )
-                    Spacer(modifier = Modifier.weight(0.69f))
                     Box(
                         modifier = Modifier
                             .fillMaxHeight()
-                            .weight(0.14f)
+                            .weight(0.71f)
+                            .clipToBounds()
+                            .offset(y = 14.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(24.dp)
+                                .background(
+                                    Brush.horizontalGradient(
+                                        listOf(
+                                            Color(0xFF3D0B76),
+                                            Color(0xFF0D1289)
+                                        )
+                                    )
+                                ),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = "Welcome MR. SHYAMBEER SINGH\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0",
+                                color = SurfaceWhite,
+                                fontSize = 15.sp,
+                                fontWeight = FontWeight.Bold,
+                                textAlign = TextAlign.Center,
+                                maxLines = 1,
+                                softWrap = false,
+                                modifier = Modifier.basicMarquee()
+                            )
+                        }
+                    }
+                    Box(
+                        modifier = Modifier
+                            .fillMaxHeight()
+                            .weight(0.12f)
                             .clickable(
                                 interactionSource = remember { MutableInteractionSource() },
                                 indication = null,

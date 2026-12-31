@@ -43,12 +43,12 @@ object WalletSampleData {
         ),
         WalletTransaction(
             id = "tx_03",
-            title = "UPI Payment made to Chotu Chuski Bhandar",
-            counterparty = "Chotu Chuski Bhandar",
-            amount = 10.00,
-            dateTime = "28 December 2026, 5:34 PM",
+            title = "Paid to Rajikul Mondal",
+            counterparty = "Rajikul Mondal",
+            amount = 10000.00,
+            dateTime = "25 December 2026, 8:36 PM",
             kind = TransactionKind.UPI_SENT,
-            referenceId = "ERU61228173403"
+            referenceId = "SBIC030XKbmEQdiaQpwbnfpYFW4lg1MxNDA"
         ),
         WalletTransaction(
             id = "tx_04",

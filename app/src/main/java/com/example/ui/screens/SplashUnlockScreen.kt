@@ -9,6 +9,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -62,7 +63,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import coil.compose.AsyncImage
 import com.example.R
-import com.example.ui.components.DigitalRupeeEmblem
 import com.example.ui.components.OriginalBankBadge
 import com.example.ui.components.ResponsiveAspectBox
 import com.example.ui.theme.BrandDeepNavy
@@ -252,7 +252,12 @@ private fun UnlockBottomSheetContent(
                 color = SurfaceWhite
             ) {
                 Box(contentAlignment = Alignment.Center) {
-                    DigitalRupeeEmblem(size = 30.dp)
+                    Image(
+                        painter = painterResource(R.drawable.ic_launcher_reference),
+                        contentDescription = "Digital Rupee app logo",
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier.size(30.dp)
+                    )
                 }
             }
             Spacer(modifier = Modifier.height(10.dp))
@@ -365,7 +370,12 @@ private fun DemoPinUnlockDialog(
                     .padding(22.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                DigitalRupeeEmblem(size = 48.dp)
+                Image(
+                    painter = painterResource(R.drawable.ic_launcher_reference),
+                    contentDescription = "Digital Rupee app logo",
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier.size(48.dp)
+                )
                 Spacer(modifier = Modifier.height(10.dp))
                 Text(
                     text = "Enter Demo PIN",
