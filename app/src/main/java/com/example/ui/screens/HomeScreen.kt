@@ -48,7 +48,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -191,8 +190,7 @@ private fun HomeHero(
                         modifier = Modifier
                             .weight(1f)
                             .padding(horizontal = 8.dp)
-                            .clipToBounds()
-                            .graphicsLayer { scaleX = -1f },
+                            .clipToBounds(),
                         contentAlignment = Alignment.CenterStart
                     ) {
                         Text(
@@ -209,7 +207,6 @@ private fun HomeHero(
                                     initialDelayMillis = 700,
                                     repeatDelayMillis = 0
                                 )
-                                .graphicsLayer { scaleX = -1f }
                                 .testTag("home_welcome_marquee")
                         )
                     }
