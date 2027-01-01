@@ -6,6 +6,7 @@ import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -29,7 +30,6 @@ import androidx.compose.material.icons.outlined.PersonOutline
 import androidx.compose.material.icons.outlined.PowerSettingsNew
 import androidx.compose.material.icons.outlined.QrCode2
 import androidx.compose.material.icons.outlined.VisibilityOff
-import androidx.compose.material.icons.rounded.AccountBalanceWallet
 import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -40,8 +40,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.offset
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -100,9 +106,9 @@ fun HomeScreen(
         )
 
         PartnerStrip()
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(5.dp))
         PromoBanner(onClick = { onPromoCtaClick(0) })
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(10.dp))
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -114,26 +120,26 @@ fun HomeScreen(
                 Box(
                     modifier = Modifier
                         .padding(horizontal = 3.dp)
-                        .size(8.dp)
+                        .size(7.dp)
                         .clip(CircleShape)
                         .background(if (index == 0) AvatarPlum else Color(0xFFB7B7BE))
                 )
             }
         }
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(10.dp))
         AutoLoadCard(
             enabled = uiState.autoLoadEnabled,
             onToggle = { onAutoLoadToggle(!uiState.autoLoadEnabled) }
         )
-        Spacer(Modifier.height(18.dp))
+        Spacer(Modifier.height(14.dp))
         SectionTitle("People")
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(6.dp))
         uiState.people.firstOrNull()?.let { person ->
             PersonCard(person = person, onClick = { onPersonClick(person) })
         }
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(12.dp))
         SectionTitle("Merchant")
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(6.dp))
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -178,7 +184,7 @@ fun HomeScreen(
                 }
             }
         }
-        Spacer(Modifier.height(112.dp))
+        Spacer(Modifier.height(104.dp))
     }
 }
 
@@ -203,7 +209,7 @@ private fun HomeHero(
                 )
             )
             .statusBarsPadding()
-            .padding(bottom = 16.dp)
+            .padding(bottom = 12.dp)
     ) {
         Box {
             DigitalRupeeEmblem(
@@ -218,27 +224,28 @@ private fun HomeHero(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(start = 16.dp, end = 12.dp, top = 8.dp, bottom = 16.dp),
+                        .padding(start = 14.dp, end = 12.dp, top = 6.dp, bottom = 14.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     HeaderCircleButton(
                         icon = Icons.Outlined.PersonOutline,
                         description = "Profile",
                         onClick = onProfileClick,
-                        tag = "home_profile_avatar"
+                        tag = "home_profile_avatar",
+                        profileStyle = true
                     )
                     Box(
                         modifier = Modifier
                             .weight(1f)
-                            .padding(horizontal = 10.dp)
+                            .padding(horizontal = 8.dp)
                             .clipToBounds(),
                         contentAlignment = Alignment.CenterStart
                     ) {
                         Text(
                             text = "Welcome ${uiState.profile.fullName}",
                             color = SurfaceWhite,
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.SemiBold,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold,
                             maxLines = 1,
                             softWrap = false,
                             modifier = Modifier
@@ -268,18 +275,18 @@ private fun HomeHero(
                     Surface(
                         modifier = Modifier
                             .weight(1f)
-                            .height(92.dp)
+                            .height(72.dp)
                             .clickable(onClick = onToggleBalance)
                             .testTag("home_wallet_balance_toggle"),
                         shape = RoundedCornerShape(14.dp),
                         color = SurfaceWhite.copy(alpha = 0.12f)
                     ) {
-                        Box(Modifier.fillMaxSize().padding(12.dp)) {
+                        Box(Modifier.fillMaxSize().padding(10.dp)) {
                             Text(
                                 text = "My Wallet",
                                 color = SurfaceWhite,
                                 style = MaterialTheme.typography.titleSmall.copy(
-                                    fontSize = 14.sp,
+                                    fontSize = 12.sp,
                                     fontWeight = FontWeight.SemiBold
                                 ),
                                 modifier = Modifier.align(Alignment.TopStart)
@@ -294,18 +301,18 @@ private fun HomeHero(
                                 tint = SurfaceWhite,
                                 modifier = Modifier
                                     .align(Alignment.TopEnd)
-                                    .size(21.dp)
+                                    .size(18.dp)
                             )
                             Row(
                                 modifier = Modifier.align(Alignment.BottomStart),
                                 verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                horizontalArrangement = Arrangement.spacedBy(6.dp)
                             ) {
                                 Icon(
                                     imageVector = Icons.Outlined.AccountBalanceWallet,
                                     contentDescription = null,
                                     tint = SurfaceWhite.copy(alpha = 0.9f),
-                                    modifier = Modifier.size(21.dp)
+                                    modifier = Modifier.size(18.dp)
                                 )
                                 if (uiState.isBalanceVisible) {
                                     Text(
@@ -321,7 +328,7 @@ private fun HomeHero(
                     Surface(
                         modifier = Modifier
                             .weight(1f)
-                            .height(92.dp)
+                            .height(72.dp)
                             .clickable(onClick = onMyQrClick)
                             .testTag("home_my_qr_button"),
                         shape = RoundedCornerShape(14.dp),
@@ -340,13 +347,13 @@ private fun HomeHero(
                                     imageVector = Icons.Outlined.QrCode2,
                                     contentDescription = null,
                                     tint = SurfaceWhite,
-                                    modifier = Modifier.size(22.dp)
+                                    modifier = Modifier.size(18.dp)
                                 )
                                 Spacer(Modifier.width(8.dp))
                                 Text(
                                     text = "My QR",
                                     color = SurfaceWhite,
-                                    style = MaterialTheme.typography.titleSmall.copy(fontSize = 15.sp)
+                                    style = MaterialTheme.typography.titleSmall.copy(fontSize = 13.sp)
                                 )
                             }
                         }
@@ -356,7 +363,7 @@ private fun HomeHero(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(start = 18.dp, end = 14.dp, top = 17.dp, bottom = 8.dp),
+                        .padding(start = 18.dp, end = 14.dp, top = 12.dp, bottom = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(7.dp)
                 ) {
@@ -369,7 +376,7 @@ private fun HomeHero(
                     Text(
                         text = "Please do not use Credit Card to load CBDC Wallet",
                         color = SurfaceWhite,
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -385,11 +392,12 @@ private fun HomeHero(
                         label = "Send",
                         icon = Icons.Outlined.CurrencyExchange,
                         onClick = onSendClick,
-                        tag = "home_send_button"
+                        tag = "home_send_button",
+                        rupeeArrow = true
                     )
                     HeroAction(
                         label = "Add Balance",
-                        icon = Icons.Rounded.AccountBalanceWallet,
+                        icon = Icons.Outlined.AccountBalanceWallet,
                         onClick = onAddBalanceClick,
                         tag = "home_add_balance_button"
                     )
@@ -410,13 +418,14 @@ private fun HeaderCircleButton(
     icon: androidx.compose.ui.graphics.vector.ImageVector,
     description: String,
     onClick: () -> Unit,
-    tag: String
+    tag: String,
+    profileStyle: Boolean = false
 ) {
     Box(
         modifier = Modifier
-            .size(42.dp)
+            .size(if (profileStyle) 36.dp else 34.dp)
             .clip(CircleShape)
-            .background(SurfaceWhite.copy(alpha = 0.14f))
+            .background(if (profileStyle) Color(0xFFF3F0E6) else Color.Transparent)
             .clickable(onClick = onClick)
             .testTag(tag),
         contentAlignment = Alignment.Center
@@ -424,8 +433,8 @@ private fun HeaderCircleButton(
         Icon(
             imageVector = icon,
             contentDescription = description,
-            tint = SurfaceWhite,
-            modifier = Modifier.size(22.dp)
+            tint = if (profileStyle) TextPrimary else SurfaceWhite,
+            modifier = Modifier.size(if (profileStyle) 20.dp else 21.dp)
         )
     }
 }
@@ -435,7 +444,8 @@ private fun HeroAction(
     label: String,
     icon: androidx.compose.ui.graphics.vector.ImageVector,
     onClick: () -> Unit,
-    tag: String
+    tag: String,
+    rupeeArrow: Boolean = false
 ) {
     Column(
         modifier = Modifier
@@ -446,24 +456,28 @@ private fun HeroAction(
     ) {
         Box(
             modifier = Modifier
-                .size(64.dp)
+                .size(54.dp)
                 .clip(CircleShape)
                 .background(SurfaceWhite.copy(alpha = 0.48f)),
             contentAlignment = Alignment.Center
         ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = SurfaceWhite,
-                modifier = Modifier.size(25.dp)
-            )
+            if (rupeeArrow) {
+                SendRupeeIcon()
+            } else {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = SurfaceWhite,
+                    modifier = Modifier.size(22.dp)
+                )
+            }
         }
-        Spacer(Modifier.height(7.dp))
+        Spacer(Modifier.height(5.dp))
         Text(
             text = label,
             color = SurfaceWhite,
             style = MaterialTheme.typography.labelMedium.copy(
-                fontSize = 11.sp,
+                fontSize = 10.sp,
                 fontWeight = FontWeight.Medium
             ),
             maxLines = 1
@@ -472,12 +486,46 @@ private fun HeroAction(
 }
 
 @Composable
+private fun BoxScope.SendRupeeIcon() {
+    androidx.compose.foundation.Canvas(
+        modifier = Modifier
+            .align(Alignment.Center)
+            .size(27.dp)
+    ) {
+        val stroke = 2.dp.toPx()
+        val inset = stroke
+        val arcSize = Size(size.width - inset * 2, size.height - inset * 2)
+        drawArc(
+            color = SurfaceWhite,
+            startAngle = 42f,
+            sweepAngle = 278f,
+            useCenter = false,
+            topLeft = Offset(inset, inset),
+            size = arcSize,
+            style = Stroke(width = stroke, cap = StrokeCap.Round)
+        )
+        val arrowStart = Offset(size.width * 0.67f, size.height * 0.10f)
+        val arrowCorner = Offset(size.width * 0.91f, size.height * 0.10f)
+        val arrowEnd = Offset(size.width * 0.91f, size.height * 0.34f)
+        drawLine(SurfaceWhite, arrowStart, arrowCorner, stroke, StrokeCap.Round)
+        drawLine(SurfaceWhite, arrowCorner, arrowEnd, stroke, StrokeCap.Round)
+    }
+    Text(
+        text = "₹",
+        color = SurfaceWhite,
+        fontSize = 17.sp,
+        fontWeight = FontWeight.Medium,
+        modifier = Modifier.align(Alignment.Center)
+    )
+}
+
+@Composable
 private fun PartnerStrip() {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(84.dp)
-            .padding(horizontal = 28.dp),
+            .height(66.dp)
+            .padding(horizontal = 24.dp),
         horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -485,18 +533,18 @@ private fun PartnerStrip() {
             painter = painterResource(R.drawable.receipt_sbi_logo),
             contentDescription = "SBI demo partner",
             contentScale = ContentScale.Fit,
-            modifier = Modifier.size(width = 76.dp, height = 34.dp)
+            modifier = Modifier.size(width = 68.dp, height = 30.dp)
         )
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            DigitalRupeeEmblem(size = 36.dp)
+            DigitalRupeeEmblem(size = 30.dp)
             Text(
                 text = "Cash, but Digital!",
                 color = TextSecondary,
                 style = MaterialTheme.typography.labelSmall.copy(
-                    fontSize = 8.sp,
+                    fontSize = 7.sp,
                     fontWeight = FontWeight.SemiBold
                 )
             )
@@ -505,7 +553,7 @@ private fun PartnerStrip() {
             painter = painterResource(R.drawable.receipt_rbi_logo),
             contentDescription = "RBI reference mark",
             contentScale = ContentScale.Fit,
-            modifier = Modifier.size(width = 92.dp, height = 32.dp)
+            modifier = Modifier.size(width = 82.dp, height = 28.dp)
         )
     }
 }
@@ -516,32 +564,20 @@ private fun PromoBanner(onClick: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 10.dp)
-            .height(124.dp)
+            .height(96.dp)
             .clickable(onClick = onClick)
             .testTag("home_promo_banner"),
         shape = RoundedCornerShape(14.dp),
         color = Color(0xFF4A087F)
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.fillMaxSize()) {
+          Row(verticalAlignment = Alignment.CenterVertically) {
             Column(
                 modifier = Modifier
                     .weight(1f)
                     .padding(start = 16.dp, top = 10.dp, bottom = 10.dp),
                 verticalArrangement = Arrangement.Center
             ) {
-                Text(
-                    text = "NEW",
-                    color = Color(0xFF4A087F),
-                    style = MaterialTheme.typography.labelSmall.copy(
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 8.sp
-                    ),
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(3.dp))
-                        .background(Color(0xFFFFE56A))
-                        .padding(horizontal = 6.dp, vertical = 2.dp)
-                )
-                Spacer(Modifier.height(4.dp))
                 Text(
                     text = "Congratulations!",
                     color = SurfaceWhite,
@@ -587,6 +623,21 @@ private fun PromoBanner(onClick: () -> Unit) {
                         .padding(6.dp)
                 )
             }
+          }
+          Text(
+              text = "New",
+              color = Color(0xFF4A087F),
+              style = MaterialTheme.typography.labelSmall.copy(
+                  fontWeight = FontWeight.Bold,
+                  fontSize = 8.sp
+              ),
+              modifier = Modifier
+                  .align(Alignment.TopStart)
+                  .offset(x = (-12).dp, y = 8.dp)
+                  .rotate(-35f)
+                  .background(Color(0xFFFFE56A))
+                  .padding(horizontal = 17.dp, vertical = 3.dp)
+          )
         }
     }
 }
@@ -612,7 +663,7 @@ private fun AutoLoadCard(enabled: Boolean, onToggle: () -> Unit) {
                     text = "Auto Load Wallet",
                     color = Color(0xFFD05A59),
                     style = MaterialTheme.typography.titleSmall.copy(
-                        fontSize = 14.sp,
+                        fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold
                     )
                 )
@@ -620,7 +671,7 @@ private fun AutoLoadCard(enabled: Boolean, onToggle: () -> Unit) {
                 Text(
                     text = "Automatically load your wallet while transacting",
                     color = Color(0xFFC98280),
-                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp),
+                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 9.sp),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -628,7 +679,7 @@ private fun AutoLoadCard(enabled: Boolean, onToggle: () -> Unit) {
             Spacer(Modifier.width(12.dp))
             Box(
                 modifier = Modifier
-                    .size(width = 44.dp, height = 24.dp)
+                    .size(width = 40.dp, height = 22.dp)
                     .clip(RoundedCornerShape(50.dp))
                     .background(if (enabled) SwitchCoral.copy(alpha = 0.32f) else Color(0xFFE0E0E5))
                     .padding(3.dp),
@@ -636,7 +687,7 @@ private fun AutoLoadCard(enabled: Boolean, onToggle: () -> Unit) {
             ) {
                 Box(
                     modifier = Modifier
-                        .size(18.dp)
+                        .size(16.dp)
                         .clip(CircleShape)
                         .background(if (enabled) SwitchCoral else Color(0xFF8A8991))
                 )

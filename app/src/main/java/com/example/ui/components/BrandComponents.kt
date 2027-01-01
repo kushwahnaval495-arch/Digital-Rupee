@@ -466,8 +466,8 @@ fun WalletBottomNavBar(
                 val w = size.width
                 val h = size.height
                 val centerX = w / 2f
-                val notchWidth = 46.dp.toPx()
-                val notchDepth = 20.dp.toPx()
+                val notchWidth = 38.dp.toPx()
+                val notchDepth = 15.dp.toPx()
                 val navPath = Path().apply {
                     moveTo(0f, 10.dp.toPx())
                     quadraticTo(0f, 0f, 14.dp.toPx(), 0f)
@@ -499,8 +499,8 @@ fun WalletBottomNavBar(
                 modifier = Modifier
                     .fillMaxWidth()
                     .windowInsetsPadding(WindowInsets.navigationBars)
-                    .height(64.dp)
-                    .padding(horizontal = 6.dp),
+                    .height(60.dp)
+                    .padding(horizontal = 4.dp),
                 horizontalArrangement = Arrangement.SpaceAround,
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -520,7 +520,7 @@ fun WalletBottomNavBar(
                     tag = "nav_support",
                     onClick = { onSelectScreen(AppScreen.SUPPORT) }
                 )
-                Spacer(modifier = Modifier.width(64.dp))
+                Spacer(modifier = Modifier.width(52.dp))
                 BottomNavItem(
                     label = "Complaints",
                     selected = currentScreen == AppScreen.COMPLAINTS,
@@ -544,8 +544,8 @@ fun WalletBottomNavBar(
         Box(
             modifier = Modifier
                 .align(Alignment.TopCenter)
-                .offset(y = (-22).dp)
-                .size(56.dp)
+                .offset(y = (-16).dp)
+                .size(44.dp)
                 .clip(CircleShape)
                 .background(
                     Brush.verticalGradient(
@@ -557,7 +557,7 @@ fun WalletBottomNavBar(
             contentAlignment = Alignment.Center
         ) {
             ScanBracketMark(
-                modifier = Modifier.size(25.dp),
+                modifier = Modifier.size(20.dp),
                 tint = SurfaceWhite
             )
         }
@@ -570,9 +570,9 @@ private fun ScanBracketMark(
     tint: Color
 ) {
     Canvas(modifier = modifier) {
-        val strokeWidth = 2.dp.toPx()
-        val inset = size.minDimension * 0.12f
-        val edge = size.minDimension * 0.34f
+        val strokeWidth = 1.8.dp.toPx()
+        val inset = size.minDimension * 0.16f
+        val edge = size.minDimension * 0.28f
         val right = size.width - inset
         val bottom = size.height - inset
 
@@ -584,6 +584,13 @@ private fun ScanBracketMark(
         drawLine(tint, Offset(inset, bottom), Offset(inset + edge, bottom), strokeWidth, StrokeCap.Round)
         drawLine(tint, Offset(right - edge, bottom), Offset(right, bottom), strokeWidth, StrokeCap.Round)
         drawLine(tint, Offset(right, bottom - edge), Offset(right, bottom), strokeWidth, StrokeCap.Round)
+        drawLine(
+            tint,
+            Offset(size.width * 0.39f, size.height * 0.5f),
+            Offset(size.width * 0.61f, size.height * 0.5f),
+            strokeWidth,
+            StrokeCap.Round
+        )
     }
 }
 
@@ -610,13 +617,14 @@ private fun BottomNavItem(
             imageVector = if (selected) selectedIcon else unselectedIcon,
             contentDescription = label,
             tint = if (selected) BrandIndigo else TextSecondary,
-            modifier = Modifier.size(22.dp)
+            modifier = Modifier.size(19.dp)
         )
         Spacer(modifier = Modifier.height(2.dp))
         Text(
             text = label,
             style = MaterialTheme.typography.labelSmall.copy(
                 fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                fontSize = 10.sp,
                 color = if (selected) BrandIndigo else TextSecondary
             ),
             maxLines = 1,
