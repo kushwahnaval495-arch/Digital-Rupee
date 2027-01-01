@@ -359,7 +359,7 @@ private fun TransactionRow(
 
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = transaction.title,
+                text = transaction.historyTitle,
                 style = MaterialTheme.typography.titleMedium.copy(
                     color = TextPrimary,
                     fontWeight = FontWeight.Bold,

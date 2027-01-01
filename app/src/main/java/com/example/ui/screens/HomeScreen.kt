@@ -153,14 +153,21 @@ fun HomeScreen(
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
-                                text = "Welcome ${uiState.profile.fullName}\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0",
+                                text = "Welcome ${uiState.profile.fullName}",
                                 color = SurfaceWhite,
                                 fontSize = 15.sp,
                                 fontWeight = FontWeight.Bold,
-                                textAlign = TextAlign.Center,
+                                textAlign = TextAlign.Start,
                                 maxLines = 1,
                                 softWrap = false,
-                                modifier = Modifier.basicMarquee()
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 10.dp)
+                                    .basicMarquee(
+                                        iterations = Int.MAX_VALUE,
+                                        initialDelayMillis = 700,
+                                        repeatDelayMillis = 0
+                                    )
                             )
                         }
                     }
@@ -319,31 +326,44 @@ fun HomeScreen(
                         )
                         .testTag("home_auto_load_toggle")
                 ) {
-                    if (uiState.autoLoadEnabled) {
-                        // Solid white cover + active green toggle drawn cleanly over the baked-in switch area
+                    Box(
+                        modifier = Modifier
+                            .align(Alignment.CenterEnd)
+                            .padding(end = 10.dp)
+                            .background(SurfaceWhite)
+                            .padding(horizontal = 6.dp, vertical = 6.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
                         Box(
                             modifier = Modifier
-                                .align(Alignment.CenterEnd)
-                                .padding(end = 10.dp)
-                                .background(SurfaceWhite)
-                                .padding(horizontal = 6.dp, vertical = 6.dp),
-                            contentAlignment = Alignment.Center
+                                .size(width = 40.dp, height = 22.dp)
+                                .clip(RoundedCornerShape(50))
+                                .background(
+                                    if (uiState.autoLoadEnabled) {
+                                        RupeeEmerald.copy(alpha = 0.30f)
+                                    } else {
+                                        Color(0xFFE0E0E6)
+                                    }
+                                )
+                                .padding(2.dp),
+                            contentAlignment = if (uiState.autoLoadEnabled) {
+                                Alignment.CenterEnd
+                            } else {
+                                Alignment.CenterStart
+                            }
                         ) {
                             Box(
                                 modifier = Modifier
-                                    .size(width = 40.dp, height = 22.dp)
-                                    .clip(RoundedCornerShape(50))
-                                    .background(RupeeEmerald.copy(alpha = 0.30f))
-                                    .padding(2.dp),
-                                contentAlignment = Alignment.CenterEnd
-                            ) {
-                                Box(
-                                    modifier = Modifier
-                                        .size(18.dp)
-                                        .clip(CircleShape)
-                                        .background(RupeeEmerald)
-                                )
-                            }
+                                    .size(18.dp)
+                                    .clip(CircleShape)
+                                    .background(
+                                        if (uiState.autoLoadEnabled) {
+                                            RupeeEmerald
+                                        } else {
+                                            Color(0xFF8A8991)
+                                        }
+                                    )
+                            )
                         }
                     }
                 }

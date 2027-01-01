@@ -53,6 +53,7 @@ import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.model.TransactionKind
 import com.example.model.WalletTransaction
+import com.example.ui.components.DemoPreviewChip
 import com.example.ui.components.WalletGradientHeader
 import com.example.ui.theme.AlertRed
 import com.example.ui.theme.BrandPurple
@@ -82,14 +83,7 @@ fun TransactionDetailsScreen(
     } else {
         "To : ${transaction.counterparty}"
     }
-    val payeeAddress = transaction.payeeAddress.ifBlank {
-        val slug = transaction.counterparty
-            .lowercase(Locale.ENGLISH)
-            .replace(Regex("[^a-z0-9]"), "")
-            .take(18)
-            .ifBlank { "walletuser" }
-        "$slug@demo.wallet"
-    }
+    val payeeAddress = transaction.payeeAddress.ifBlank { "Not provided" }
     val initials = transaction.counterparty
         .split(Regex("\\s+"))
         .filter { it.isNotBlank() && it.lowercase(Locale.ENGLISH) !in setOf("mr", "mr.", "mrs", "mrs.") }
@@ -101,7 +95,7 @@ fun TransactionDetailsScreen(
             }
         }
     val receiptText = buildString {
-        appendLine("Digital Rupee transaction receipt")
+        appendLine("SIMULATED DEMO RECEIPT — not a real payment")
         appendLine(recipientHeading)
         appendLine("Amount: e₹ ${"%.2f".format(Locale.ENGLISH, transaction.amount)}")
         appendLine("Status: $status")
@@ -223,6 +217,7 @@ fun TransactionDetailsScreen(
                     .padding(horizontal = 30.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
+                DemoPreviewChip(text = "SIMULATED • DEMO ONLY")
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
                     text = recipientHeading,

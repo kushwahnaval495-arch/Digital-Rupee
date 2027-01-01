@@ -23,7 +23,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -100,10 +101,7 @@ fun SplashIntroScreen() {
     ) {
         ResponsiveAspectBox(
             aspectRatio = 968f / 1843f,
-            modifier = Modifier
-                .fillMaxSize()
-                .statusBarsPadding()
-                .navigationBarsPadding()
+            modifier = Modifier.fillMaxSize()
         ) {
             AsyncImage(
                 model = R.drawable.img_splash_intro_screenshot,
@@ -155,14 +153,11 @@ fun SplashLockScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFFE8E8E8))
+            .background(Color(0xFFA6A6A6))
     ) {
         ResponsiveAspectBox(
             aspectRatio = 756f / 1344f,
-            modifier = Modifier
-                .fillMaxSize()
-                .statusBarsPadding()
-                .navigationBarsPadding()
+            modifier = Modifier.fillMaxSize()
         ) {
             AsyncImage(
                 model = R.drawable.img_splash_lock_screenshot,
@@ -242,12 +237,13 @@ private fun UnlockBottomSheetContent(
             modifier = Modifier
                 .fillMaxWidth()
                 .navigationBarsPadding()
+                .verticalScroll(rememberScrollState())
                 .padding(horizontal = 24.dp, vertical = 22.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             // App icon badge
             Surface(
-                modifier = Modifier.size(44.dp),
+                modifier = Modifier.size(56.dp),
                 shape = RoundedCornerShape(12.dp),
                 color = SurfaceWhite
             ) {
@@ -256,7 +252,7 @@ private fun UnlockBottomSheetContent(
                         painter = painterResource(R.drawable.ic_launcher_reference),
                         contentDescription = "Digital Rupee app logo",
                         contentScale = ContentScale.Fit,
-                        modifier = Modifier.size(30.dp)
+                        modifier = Modifier.size(40.dp)
                     )
                 }
             }

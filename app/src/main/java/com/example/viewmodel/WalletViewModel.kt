@@ -237,9 +237,20 @@ class WalletViewModel : ViewModel() {
         amount: Double,
         note: String,
         isUpi: Boolean = false
-    ) {
+    ): Boolean {
         val state = _uiState.value
-        val validRecipient = recipient.trim().ifBlank { "Wallet Contact" }
+        val validRecipient = recipient.trim()
+        val validPayeeAddress = payeeAddress.trim()
+        if (validRecipient.isBlank() || validPayeeAddress.isBlank() || note.isBlank() ||
+            !amount.isFinite() || amount <= 0.0
+        ) {
+            _uiState.update { it.copy(statusBannerMessage = "Enter a receiver, payee address, note, and valid amount") }
+            return false
+        }
+        if (amount > state.balance) {
+            _uiState.update { it.copy(statusBannerMessage = "Insufficient demo wallet balance") }
+            return false
+        }
         val kind = if (isUpi) TransactionKind.UPI_SENT else TransactionKind.WALLET_SENT
         val title = "Paid to $validRecipient"
         val newTx = WalletTransaction(
@@ -250,16 +261,17 @@ class WalletViewModel : ViewModel() {
             dateTime = currentFormattedTimestamp(),
             kind = kind,
             referenceId = "ERU${System.currentTimeMillis().toString().takeLast(11)}",
-            payeeAddress = payeeAddress.trim(),
-            note = note.trim().ifBlank { "PAY" }
+            payeeAddress = validPayeeAddress,
+            note = note.trim()
         )
         _uiState.update {
             it.copy(
-                balance = (state.balance - amount).coerceAtLeast(0.0),
+                balance = state.balance - amount,
                 transactions = listOf(newTx) + it.transactions,
                 statusBannerMessage = "Sent e₹ ${com.example.model.formatIndianAmount(amount)} to $validRecipient (Demo)"
             )
         }
+        return true
     }
 
     fun performAddBalance(amount: Double) {
@@ -321,24 +333,26 @@ class WalletViewModel : ViewModel() {
 
     fun getFilteredTransactions(state: WalletUiState): List<WalletTransaction> {
         val query = state.searchQuery.trim().lowercase(Locale.ENGLISH)
-        return state.transactions.filter { tx ->
-            val matchesFilter = when (state.activeFilter) {
-                TransactionFilter.ALL -> true
-                TransactionFilter.SENT -> tx.kind == TransactionKind.UPI_SENT ||
-                    tx.kind == TransactionKind.WALLET_SENT ||
-                    tx.kind == TransactionKind.WITHDRAW
-                TransactionFilter.RECEIVED -> tx.kind == TransactionKind.RECEIVED
-                TransactionFilter.TOP_UP -> tx.kind == TransactionKind.TOP_UP_SUCCESS ||
-                    tx.kind == TransactionKind.TOP_UP_FAILED
-                TransactionFilter.FAILED -> tx.isFailed
+        return state.transactions
+            .sortedBy { it.id != WalletSampleData.PINNED_DEMO_TRANSACTION_ID }
+            .filter { tx ->
+                val matchesFilter = when (state.activeFilter) {
+                    TransactionFilter.ALL -> true
+                    TransactionFilter.SENT -> tx.kind == TransactionKind.UPI_SENT ||
+                        tx.kind == TransactionKind.WALLET_SENT ||
+                        tx.kind == TransactionKind.WITHDRAW
+                    TransactionFilter.RECEIVED -> tx.kind == TransactionKind.RECEIVED
+                    TransactionFilter.TOP_UP -> tx.kind == TransactionKind.TOP_UP_SUCCESS ||
+                        tx.kind == TransactionKind.TOP_UP_FAILED
+                    TransactionFilter.FAILED -> tx.isFailed
+                }
+                val matchesQuery = query.isEmpty() ||
+                    tx.historyTitle.lowercase(Locale.ENGLISH).contains(query) ||
+                    tx.counterparty.lowercase(Locale.ENGLISH).contains(query) ||
+                    tx.dateTime.lowercase(Locale.ENGLISH).contains(query) ||
+                    tx.amount.toString().contains(query)
+                matchesFilter && matchesQuery
             }
-            val matchesQuery = query.isEmpty() ||
-                tx.title.lowercase(Locale.ENGLISH).contains(query) ||
-                tx.counterparty.lowercase(Locale.ENGLISH).contains(query) ||
-                tx.dateTime.lowercase(Locale.ENGLISH).contains(query) ||
-                tx.amount.toString().contains(query)
-            matchesFilter && matchesQuery
-        }
     }
 
     private fun currentFormattedTimestamp(): String {

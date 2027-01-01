@@ -5,6 +5,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -56,6 +57,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontStyle
@@ -66,6 +68,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.example.R
 import com.example.model.AppScreen
 import com.example.ui.theme.BrandDeepNavy
 import com.example.ui.theme.BrandIndigo
@@ -665,7 +668,11 @@ fun PleaseWaitDialog(
                             .padding(bottom = 12.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        OriginalBankBadge(label = "eRupee", compact = true)
+                        Image(
+                            painter = painterResource(R.drawable.receipt_sbi_logo),
+                            contentDescription = "Demo partner logo",
+                            modifier = Modifier.size(width = 72.dp, height = 28.dp)
+                        )
                         Spacer(modifier = Modifier.height(4.dp))
                         DigitalRupeeEmblem(size = 64.dp, showTagline = true)
                     }
@@ -688,7 +695,13 @@ fun PleaseWaitDialog(
                     textAlign = TextAlign.Center
                 )
                 Spacer(modifier = Modifier.height(18.dp))
-                OriginalBankBadge(label = "Digital Rupee Demo")
+                Image(
+                    painter = painterResource(R.drawable.receipt_sbi_logo),
+                    contentDescription = "Demo partner logo",
+                    modifier = Modifier.size(width = 86.dp, height = 32.dp)
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                DemoPreviewChip(text = "SIMULATED • DEMO ONLY")
                 Spacer(modifier = Modifier.height(22.dp))
             }
         }

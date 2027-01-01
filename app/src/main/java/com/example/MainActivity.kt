@@ -24,6 +24,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -77,6 +78,7 @@ fun DigitalRupeeApp(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
+    val screenStateHolder = rememberSaveableStateHolder()
     var activeSheet by remember { mutableStateOf(ActiveSheet.NONE) }
     var sendRecipientPrefill by remember { mutableStateOf("") }
 
@@ -89,6 +91,7 @@ fun DigitalRupeeApp(
     }
 
     val showBottomBar = uiState.currentScreen == AppScreen.PROFILE ||
+        uiState.currentScreen == AppScreen.HOME ||
         uiState.currentScreen == AppScreen.SUPPORT ||
         uiState.currentScreen == AppScreen.COMPLAINTS ||
         uiState.currentScreen == AppScreen.HISTORY
@@ -140,7 +143,8 @@ fun DigitalRupeeApp(
             label = "screen_transition",
             modifier = Modifier.fillMaxSize()
         ) { screen ->
-            when (screen) {
+            screenStateHolder.SaveableStateProvider(screen) {
+                when (screen) {
                 AppScreen.SPLASH_INTRO -> SplashIntroScreen()
 
                 AppScreen.SPLASH_LOCK -> SplashLockScreen(
@@ -248,6 +252,7 @@ fun DigitalRupeeApp(
                         activeSheet = ActiveSheet.SEND
                     }
                 )
+                }
             }
         }
 

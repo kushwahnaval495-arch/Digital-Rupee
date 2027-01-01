@@ -4,6 +4,8 @@
 
 # Run and deploy your AI Studio app
 
+This project is an offline college demo. Wallet balances and receipts are simulated and do not represent real payments.
+
 This contains everything you need to run your app locally.
 
 View your app in AI Studio: https://ai.studio/apps/3d8e9f96-e19c-4fd1-9d7e-ccd2504b619a

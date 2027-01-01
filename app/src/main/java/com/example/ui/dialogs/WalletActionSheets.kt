@@ -75,7 +75,6 @@ import com.example.ui.theme.SurfaceSubtle
 import com.example.ui.theme.SurfaceWhite
 import com.example.ui.theme.TextPrimary
 import com.example.ui.theme.TextSecondary
-import java.util.Locale
 
 enum class ActiveSheet {
     NONE,
@@ -102,13 +101,14 @@ fun SendMoneySheet(
         amount: Double,
         note: String,
         isUpi: Boolean
-    ) -> Unit
+    ) -> Boolean
 ) {
     var recipient by remember { mutableStateOf(initialRecipient) }
     var payeeAddress by remember { mutableStateOf("") }
     var amountText by remember { mutableStateOf("100") }
     var note by remember { mutableStateOf("PAY") }
     var isUpi by remember { mutableStateOf(true) }
+    var validationMessage by remember { mutableStateOf<String?>(null) }
 
     ModalBottomSheet(onDismissRequest = onDismiss, containerColor = SurfaceWhite) {
         Column(
@@ -163,6 +163,13 @@ fun SendMoneySheet(
                     .fillMaxWidth()
                     .testTag("send_transaction_note_input")
             )
+            validationMessage?.let { message ->
+                Text(
+                    text = message,
+                    color = AlertRed,
+                    style = MaterialTheme.typography.bodySmall
+                )
+            }
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -201,9 +208,21 @@ fun SendMoneySheet(
             }
             Button(
                 onClick = {
-                    val amount = amountText.toDoubleOrNull()?.takeIf { it > 0 } ?: 10.0
-                    onConfirmSend(recipient, payeeAddress, amount, note, isUpi)
-                    onDismiss()
+                    val amount = amountText.toDoubleOrNull()
+                    validationMessage = when {
+                        recipient.isBlank() -> "Enter the receiver name."
+                        payeeAddress.isBlank() -> "Enter the payee address."
+                        amount == null || amount <= 0.0 -> "Enter an amount greater than zero."
+                        note.isBlank() -> "Enter a transaction note."
+                        else -> null
+                    }
+                    if (validationMessage == null) {
+                        amount?.let { validAmount ->
+                            if (onConfirmSend(recipient, payeeAddress, validAmount, note, isUpi)) {
+                                onDismiss()
+                            }
+                        }
+                    }
                 },
                 shape = RoundedCornerShape(12.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = BrandPurple),
@@ -375,14 +394,7 @@ fun TransactionReceiptSheet(
     val recipientHeading = remember(transaction) {
         if (transaction.isCredit) "From : ${transaction.counterparty}" else "To : ${transaction.counterparty}"
     }
-    val demoPayeeAddress = remember(transaction) {
-        val slug = transaction.counterparty
-            .lowercase(Locale.ENGLISH)
-            .replace(Regex("[^a-z0-9]"), "")
-            .take(18)
-            .ifBlank { "walletuser" }
-        "$slug@demo.wallet"
-    }
+    val payeeAddress = transaction.payeeAddress.ifBlank { "Not provided" }
     val noteValue = remember(transaction) {
         when (transaction.kind) {
             TransactionKind.TOP_UP_SUCCESS, TransactionKind.TOP_UP_FAILED -> "TOP-UP"
@@ -432,13 +444,14 @@ fun TransactionReceiptSheet(
                     IconButton(
                         onClick = {
                             val shareText = buildString {
-                                appendLine("Digital Rupee Demo Receipt")
+                                appendLine("SIMULATED DEMO RECEIPT — not a real payment")
                                 appendLine(recipientHeading)
                                 appendLine("Amount: e₹ ${formatIndianAmount(transaction.amount)}")
                                 appendLine("Status: $statusText")
                                 appendLine("Date: ${transaction.dateTime}")
                                 appendLine("Reference ID: ${transaction.referenceId}")
-                                append("Note: $noteValue")
+                                appendLine("Payee Address: $payeeAddress")
+                                append("Transaction Note: $noteValue")
                             }
                             val intent = Intent(Intent.ACTION_SEND).apply {
                                 type = "text/plain"
@@ -461,6 +474,8 @@ fun TransactionReceiptSheet(
             Spacer(modifier = Modifier.height(6.dp))
 
             // Centered recipient label
+            DemoPreviewChip(text = "SIMULATED • DEMO ONLY")
+            Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = recipientHeading,
                 style = MaterialTheme.typography.titleMedium.copy(
@@ -589,7 +604,7 @@ fun TransactionReceiptSheet(
                     // Payee Address (clearly demo format)
                     ReceiptDetailSection(
                         label = "Payee Address",
-                        value = demoPayeeAddress
+                        value = payeeAddress
                     )
 
                     HorizontalDivider(
@@ -626,7 +641,7 @@ fun TransactionReceiptSheet(
 
                     Spacer(modifier = Modifier.height(6.dp))
 
-                    // Clearly marked Demo footer (never official bank/RBI trademarks)
+                    // Clearly marked demo footer.
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.Center,

@@ -9,6 +9,7 @@ import com.example.model.WalletProfile
 import com.example.model.WalletTransaction
 
 object WalletSampleData {
+    const val PINNED_DEMO_TRANSACTION_ID = "tx_03"
 
     val defaultProfile = WalletProfile(
         fullName = "MR. NAVAL KISHOR KUSHWAH",
@@ -23,6 +24,17 @@ object WalletSampleData {
     )
 
     val initialTransactions = listOf(
+        WalletTransaction(
+            id = PINNED_DEMO_TRANSACTION_ID,
+            title = "Paid to Rajikul Mondal",
+            counterparty = "Rajikul Mondal",
+            amount = 10000.00,
+            dateTime = "25 December 2026, 8:36 PM",
+            kind = TransactionKind.UPI_SENT,
+            referenceId = "SBICO30XKbmEQdiaQpwbnfpYFW4lg1MxNDA",
+            payeeAddress = "6f4a4f15b2f942a8a85f986410e63bfb@draxisbank",
+            note = "PAY"
+        ),
         WalletTransaction(
             id = "tx_01",
             title = "UPI Payment made to Ajay Singh sengar",
@@ -40,15 +52,6 @@ object WalletSampleData {
             dateTime = "29 December 2026, 8:30 AM",
             kind = TransactionKind.UPI_SENT,
             referenceId = "ERU61229083002"
-        ),
-        WalletTransaction(
-            id = "tx_03",
-            title = "Paid to Rajikul Mondal",
-            counterparty = "Rajikul Mondal",
-            amount = 10000.00,
-            dateTime = "25 December 2026, 8:36 PM",
-            kind = TransactionKind.UPI_SENT,
-            referenceId = "SBIC030XKbmEQdiaQpwbnfpYFW4lg1MxNDA"
         ),
         WalletTransaction(
             id = "tx_04",
@@ -94,15 +97,6 @@ object WalletSampleData {
             dateTime = "26 December 2026, 5:38 PM",
             kind = TransactionKind.UPI_SENT,
             referenceId = "ERU61226173808"
-        ),
-        WalletTransaction(
-            id = "tx_09",
-            title = "Paid to Rajikul Mondal",
-            counterparty = "Rajikul Mondal",
-            amount = 10000.00,
-            dateTime = "25 December 2026, 8:36 PM",
-            kind = TransactionKind.WALLET_SENT,
-            referenceId = "ERU61225203609"
         ),
         WalletTransaction(
             id = "tx_10",

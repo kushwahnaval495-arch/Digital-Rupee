@@ -63,6 +63,16 @@ data class WalletTransaction(
     val payeeAddress: String = "",
     val note: String = ""
 ) {
+    val historyTitle: String
+        get() = when (kind) {
+            TransactionKind.UPI_SENT, TransactionKind.WALLET_SENT -> "Paid to $counterparty"
+            TransactionKind.RECEIVED -> "Received from $counterparty"
+            TransactionKind.TOP_UP_SUCCESS -> "Wallet top-up successful"
+            TransactionKind.TOP_UP_FAILED -> "Wallet top-up failed"
+            TransactionKind.TRANSFER_FAILED -> "Transfer to $counterparty failed"
+            TransactionKind.WITHDRAW -> "Redeemed to $counterparty"
+        }
+
     val isFailed: Boolean
         get() = kind == TransactionKind.TOP_UP_FAILED || kind == TransactionKind.TRANSFER_FAILED
 
