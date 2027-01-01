@@ -499,7 +499,7 @@ fun WalletBottomNavBar(
                 modifier = Modifier
                     .fillMaxWidth()
                     .windowInsetsPadding(WindowInsets.navigationBars)
-                    .height(60.dp)
+                    .height(64.dp)
                     .padding(horizontal = 4.dp),
                 horizontalArrangement = Arrangement.SpaceAround,
                 verticalAlignment = Alignment.CenterVertically
@@ -545,7 +545,7 @@ fun WalletBottomNavBar(
             modifier = Modifier
                 .align(Alignment.TopCenter)
                 .offset(y = (-16).dp)
-                .size(44.dp)
+                .size(48.dp)
                 .clip(CircleShape)
                 .background(
                     Brush.verticalGradient(
@@ -557,7 +557,7 @@ fun WalletBottomNavBar(
             contentAlignment = Alignment.Center
         ) {
             ScanBracketMark(
-                modifier = Modifier.size(20.dp),
+                modifier = Modifier.size(22.dp),
                 tint = SurfaceWhite
             )
         }
@@ -608,7 +608,7 @@ private fun BottomNavItem(
             .clip(RoundedCornerShape(16.dp))
             .background(if (selected) SurfaceSubtle else Color.Transparent)
             .clickable(onClick = onClick)
-            .padding(horizontal = 10.dp, vertical = 6.dp)
+            .padding(horizontal = 11.dp, vertical = 7.dp)
             .testTag(tag),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
@@ -617,14 +617,14 @@ private fun BottomNavItem(
             imageVector = if (selected) selectedIcon else unselectedIcon,
             contentDescription = label,
             tint = if (selected) BrandIndigo else TextSecondary,
-            modifier = Modifier.size(19.dp)
+            modifier = Modifier.size(21.dp)
         )
         Spacer(modifier = Modifier.height(2.dp))
         Text(
             text = label,
             style = MaterialTheme.typography.labelSmall.copy(
                 fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                fontSize = 10.sp,
+                fontSize = 11.sp,
                 color = if (selected) BrandIndigo else TextSecondary
             ),
             maxLines = 1,

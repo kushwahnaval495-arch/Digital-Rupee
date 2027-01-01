@@ -184,10 +184,6 @@ fun DigitalRupeeApp(
                         sendRecipientPrefill = person.fullName
                         activeSheet = ActiveSheet.SEND
                     },
-                    onMerchantClick = { merchant ->
-                        sendRecipientPrefill = merchant.name
-                        activeSheet = ActiveSheet.SEND
-                    },
                     onNavigateScreen = viewModel::navigateTo
                 )
 
