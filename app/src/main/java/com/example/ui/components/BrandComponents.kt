@@ -30,7 +30,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.QrCodeScanner
 import androidx.compose.material.icons.outlined.SupportAgent
 import androidx.compose.material.icons.rounded.AccountBalance
 import androidx.compose.material.icons.rounded.Description
@@ -47,7 +46,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -547,26 +545,45 @@ fun WalletBottomNavBar(
             modifier = Modifier
                 .align(Alignment.TopCenter)
                 .offset(y = (-22).dp)
-                .size(58.dp)
-                .shadow(elevation = 10.dp, shape = CircleShape)
+                .size(56.dp)
                 .clip(CircleShape)
                 .background(
                     Brush.verticalGradient(
                         listOf(BrandIndigo, BrandPurple, BrandMagenta)
                     )
                 )
-                .border(2.5.dp, SurfaceWhite, CircleShape)
                 .clickable(onClick = onScanClick)
                 .testTag("fab_scan_qr"),
             contentAlignment = Alignment.Center
         ) {
-            Icon(
-                imageVector = Icons.Outlined.QrCodeScanner,
-                contentDescription = "Scan QR",
-                tint = SurfaceWhite,
-                modifier = Modifier.size(26.dp)
+            ScanBracketMark(
+                modifier = Modifier.size(25.dp),
+                tint = SurfaceWhite
             )
         }
+    }
+}
+
+@Composable
+private fun ScanBracketMark(
+    modifier: Modifier = Modifier,
+    tint: Color
+) {
+    Canvas(modifier = modifier) {
+        val strokeWidth = 2.dp.toPx()
+        val inset = size.minDimension * 0.12f
+        val edge = size.minDimension * 0.34f
+        val right = size.width - inset
+        val bottom = size.height - inset
+
+        drawLine(tint, Offset(inset, inset), Offset(inset + edge, inset), strokeWidth, StrokeCap.Round)
+        drawLine(tint, Offset(inset, inset), Offset(inset, inset + edge), strokeWidth, StrokeCap.Round)
+        drawLine(tint, Offset(right - edge, inset), Offset(right, inset), strokeWidth, StrokeCap.Round)
+        drawLine(tint, Offset(right, inset), Offset(right, inset + edge), strokeWidth, StrokeCap.Round)
+        drawLine(tint, Offset(inset, bottom - edge), Offset(inset, bottom), strokeWidth, StrokeCap.Round)
+        drawLine(tint, Offset(inset, bottom), Offset(inset + edge, bottom), strokeWidth, StrokeCap.Round)
+        drawLine(tint, Offset(right - edge, bottom), Offset(right, bottom), strokeWidth, StrokeCap.Round)
+        drawLine(tint, Offset(right, bottom - edge), Offset(right, bottom), strokeWidth, StrokeCap.Round)
     }
 }
 
