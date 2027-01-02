@@ -95,7 +95,6 @@ fun TransactionDetailsScreen(
             }
         }
     val receiptText = buildString {
-        appendLine("SIMULATED DEMO RECEIPT — not a real payment")
         appendLine(recipientHeading)
         appendLine("Amount: e₹ ${"%.2f".format(Locale.ENGLISH, transaction.amount)}")
         appendLine("Status: $status")
@@ -217,8 +216,6 @@ fun TransactionDetailsScreen(
                     .padding(horizontal = 30.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                DemoPreviewChip(text = "SIMULATED • DEMO ONLY")
-                Spacer(modifier = Modifier.height(8.dp))
                 Text(
                     text = recipientHeading,
                     style = MaterialTheme.typography.titleLarge.copy(

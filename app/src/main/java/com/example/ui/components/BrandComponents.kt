@@ -726,7 +726,6 @@ fun PleaseWaitDialog(
                     modifier = Modifier.size(width = 86.dp, height = 32.dp)
                 )
                 Spacer(modifier = Modifier.height(8.dp))
-                DemoPreviewChip(text = "SIMULATED • DEMO ONLY")
                 Spacer(modifier = Modifier.height(22.dp))
             }
         }

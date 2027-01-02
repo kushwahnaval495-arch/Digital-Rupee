@@ -444,7 +444,6 @@ fun TransactionReceiptSheet(
                     IconButton(
                         onClick = {
                             val shareText = buildString {
-                                appendLine("SIMULATED DEMO RECEIPT — not a real payment")
                                 appendLine(recipientHeading)
                                 appendLine("Amount: e₹ ${formatIndianAmount(transaction.amount)}")
                                 appendLine("Status: $statusText")
@@ -474,8 +473,6 @@ fun TransactionReceiptSheet(
             Spacer(modifier = Modifier.height(6.dp))
 
             // Centered recipient label
-            DemoPreviewChip(text = "SIMULATED • DEMO ONLY")
-            Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = recipientHeading,
                 style = MaterialTheme.typography.titleMedium.copy(
